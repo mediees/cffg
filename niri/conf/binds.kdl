@@ -1,0 +1,84 @@
+screenshot-path "~/Pictures/Screenshots/Screenshot_%Y-%m-%d %H:%M:%S.png"
+
+binds {
+    // apps
+    Mod+T        { spawn "kitty"; }
+    Mod+B        { spawn "firefox"; }
+    Mod+E        { spawn-sh "nautilus -w"; }
+    Mod+R        { spawn-sh "rofi -show drun"; }
+    Mod+Shift+L  { spawn "wlogout"; }
+    Mod+A        { spawn "AmneziaVPN"; }
+
+
+    // window's actions
+    Mod+Q            		    { close-window; }
+    Mod+Shift+R      		    { reset-window-height; }
+    Mod+F            		    { maximize-column; }
+    Mod+Shift+F      		    { fullscreen-window; }
+    Mod+Ctrl+F       		    { expand-column-to-available-width; }
+    Mod+Tab          		    { focus-window-previous; }
+    Mod+Left         		    { focus-column-left; }
+    Mod+Right        		    { focus-column-right; }
+    Mod+Shift+Left   		    { move-column-left; }
+    Mod+Shift+Right  		    { move-column-right; }
+    Mod+Shift+Down   		    { move-window-to-workspace-down; }
+    Mod+Shift+Up     		    { move-window-to-workspace-up; }
+    Mod+G            		    { toggle-column-tabbed-display; }
+    Mod+Shift+G      		    { consume-window-into-column; }
+    Mod+Ctrl+G       		    { expel-window-from-column; }
+    Alt+space                       { toggle-window-floating; }
+    Mod+Ctrl+Left                   { set-column-width "-10%"; }
+    Mod+Ctrl+Right                  { set-column-width "+10%"; }
+    Mod+Ctrl+Up                     { set-window-height "+10%"; }
+    Mod+Ctrl+Down                   { set-window-height "-10%"; }
+    Mod+Shift+TouchpadScrollLeft    { set-column-width "+5%"; }
+    Mod+Shift+TouchpadScrollRight   { set-column-width "-5%"; }
+    Mod+Shift+TouchpadScrollUp      { set-window-height "+5%"; }
+    Mod+Shift+TouchpadScrollDown    { set-window-height "-5%"; }
+
+    // workspace's actions
+    Mod+Shift+A repeat=false        { toggle-overview; }
+    Mod+Down                        { focus-workspace-down; }
+    Mod+Up                          { focus-workspace-up; }
+    Mod+Shift+Ctrl+Down             { move-workspace-down; }
+    Mod+Shift+Ctrl+Up               { move-workspace-up; }   
+  //Mod+Shift+Page_Up               {  move-workspace-to-monitor-up; }
+  //Mod+Shift+Page_Down             { move-workspace-to-monitor-down; }
+    Mod+1 			    { focus-workspace 1; }
+    Mod+2 			    { focus-workspace 2; }
+    Mod+3 			    { focus-workspace 3; }
+    Mod+4 			    { focus-workspace 4; }
+    Mod+5 			    { focus-workspace 5; }
+    Mod+6 			    { focus-workspace 6; }
+    Mod+7 			    { focus-workspace 7; }
+    Mod+8 			    { focus-workspace 8; }
+    Mod+9 			    { focus-workspace 9; }
+    Mod+Shift+1 		    { move-column-to-workspace 1; }
+    Mod+Shift+2 		    { move-column-to-workspace 2; }
+    Mod+Shift+3 			  { move-column-to-workspace 3; }
+    Mod+Shift+4 	      { move-column-to-workspace 4; }
+    Mod+Shift+5 			  { move-column-to-workspace 5; }
+    Mod+Shift+6 			  { move-column-to-workspace 6; }
+    Mod+Shift+7 			  { move-column-to-workspace 7; }
+    Mod+Shift+8 	      { move-column-to-workspace 8; }
+    Mod+Shift+9		      { move-column-to-workspace 9; }
+
+    // screenshots
+    Print             		    { screenshot; }       
+    Shift+Print                     { screenshot-screen; }
+    Ctrl+Print                      { screenshot-window; }
+
+    // audio
+    Mod+TouchpadScrollDown allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.02+"; }
+    Mod+TouchpadScrollUp   allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.02-"; }
+    XF86AudioRaiseVolume   allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1+"; }
+    XF86AudioLowerVolume   allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1-"; }
+    XF86AudioMute          allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+    XF86AudioMicMute       allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+
+    // brightness (using dms-shell brightness module)
+    XF86MonBrightnessUp  allow-when-locked=true { spawn "brightnessctl" "set" "10%+"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "set" "10%-"; }
+
+    //Mod+Shift+P { power-off-monitors; }
+}
